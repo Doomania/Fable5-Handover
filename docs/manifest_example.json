@@ -1,0 +1,23 @@
+{
+  "task_id": "sdp-batch-047",
+  "task_type": "seedance_prompt_expansion",
+  "tier": "haiku",
+  "escalation_path": ["haiku", "sonnet", "human"],
+  "input": {
+    "template_ref": "templates/fight-scene-v3.md",
+    "params": {"count": 8, "ratio": "9:16", "duration": 10, "platform": "jimeng"}
+  },
+  "output_schema": {
+    "type": "array",
+    "items": {"shot_id": "string", "prompt_zh": "string", "prompt_zh_lite": "string", "char_count": "int"}
+  },
+  "verification": {
+    "mode": "checklist",
+    "judge_tier": "haiku",
+    "sample_audit": {"tier": "sonnet", "rate": 0.15}
+  },
+  "budget": {"max_tokens": 20000, "max_retries": 1, "max_cost_usd": 0.50},
+  "network": [],
+  "retry": {"max": 1, "inject_failure_reason": true},
+  "artifacts": {"out": "runs/047/prompts.json", "log": "runs/047/log.jsonl"}
+}
